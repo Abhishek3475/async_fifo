@@ -1,10 +1,8 @@
-# =============================================================
 # .gitignore  –  async_fifo
 # Keeps: rtl/  tb/  sim/  synth/  docs/  README.md
 # Excludes: all Vivado-generated build artefacts
-# =============================================================
 
-# ── Vivado project cache & runs ───────────────────────────────
+# Vivado project cache & runs 
 *.cache/
 *.hw/
 *.ip_user_files/
@@ -15,7 +13,7 @@
 *.xpr
 .Xil/
 
-# ── Vivado logs & journals ────────────────────────────────────
+# Vivado logs & journals
 vivado.jou
 vivado.log
 vivado_*.str
@@ -25,7 +23,7 @@ vivado_*.jou
 dfx_runtime.txt
 hs_err_pid*.log
 
-# ── XSim / simulation artefacts ──────────────────────────────
+# XSim / simulation artefacts
 xsim.dir/
 *.pb
 *.wdb
@@ -36,18 +34,18 @@ xsim_work/
 webtalk*.xml
 webtalk*.jou
 
-# ── Bitstream & device-specific ──────────────────────────────
+# Bitstream & device-specific 
 *.bit
 *.bin
 *.mcs
 *.prm
 
-# ── OS noise ──────────────────────────────────────────────────
+# OS noise
 .DS_Store
 Thumbs.db
 desktop.ini
 
-# ── Editor noise ─────────────────────────────────────────────
+# Editor noise
 *.swp
 *.swo
 *~
