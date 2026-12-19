@@ -1,0 +1,54 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.1 (win64) Build 6140274 Thu May 22 00:12:29 MDT 2025
+| Date         : Sat Dec 19 13:19:24 2026
+| Host         : DESKTOP-0CCBU4G running 64-bit major release  (build 9200)
+| Command      : report_cdc -details -file C:/Users/Admin/Downloads/async_fifo/synth/async_fifo_cdc.rpt
+| Design       : async_fifo
+| Device       : 7a35t-cpg236
+| Speed File   : -1  PRODUCTION 1.23 2018-06-13
+| Design State : Synthesized
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+CDC Report
+
+ID     Severity  Count  Description
+-----  --------  -----  -------------------------------------------------------
+CDC-3  Info          2  1-bit synchronized with ASYNC_REG property
+CDC-6  Warning       2  Multi-bit synchronized with ASYNC_REG property
+CDC-9  Info          2  Asynchronous reset synchronized with ASYNC_REG property
+
+Source Clock: input port clock
+Destination Clock: rclk
+CDC Type: No Common Primary Clock
+
+Row  ID     Severity  Description                                              Depth  Exception   Source (From)  Destination (To)
+---  -----  --------  -------------------------------------------------------  -----  ----------  -------------  ----------------------
+  1  CDC-9  Info      Asynchronous reset synchronized with ASYNC_REG property      2  False Path  rrst_n         u_rrst_sync/q1_reg/CLR
+
+Source Clock: wclk
+Destination Clock: rclk
+CDC Type: No Common Primary Clock
+
+Row  ID     Severity  Description                                     Depth  Exception                Source (From)                 Destination (To)
+---  -----  --------  ----------------------------------------------  -----  -----------------------  ----------------------------  ------------------------------
+  1  CDC-6  Warning   Multi-bit synchronized with ASYNC_REG property      2  Max Delay Datapath Only  u_wptr_full/wgray_reg[3:0]/C  u_sync_w2r/rq1_wptr_reg[3:0]/D
+  2  CDC-3  Info      1-bit synchronized with ASYNC_REG property          2  Max Delay Datapath Only  u_wptr_full/wbin_reg[4]/C     u_sync_w2r/rq1_wptr_reg[4]/D
+
+Source Clock: input port clock
+Destination Clock: wclk
+CDC Type: No Common Primary Clock
+
+Row  ID     Severity  Description                                              Depth  Exception   Source (From)  Destination (To)
+---  -----  --------  -------------------------------------------------------  -----  ----------  -------------  ----------------------
+  1  CDC-9  Info      Asynchronous reset synchronized with ASYNC_REG property      2  False Path  wrst_n         u_wrst_sync/q1_reg/CLR
+
+Source Clock: rclk
+Destination Clock: wclk
+CDC Type: No Common Primary Clock
+
+Row  ID     Severity  Description                                     Depth  Exception                Source (From)                  Destination (To)
+---  -----  --------  ----------------------------------------------  -----  -----------------------  -----------------------------  ------------------------------
+  1  CDC-6  Warning   Multi-bit synchronized with ASYNC_REG property      2  Max Delay Datapath Only  u_rptr_empty/rgray_reg[3:0]/C  u_sync_r2w/wq1_rptr_reg[3:0]/D
+  2  CDC-3  Info      1-bit synchronized with ASYNC_REG property          2  Max Delay Datapath Only  u_rptr_empty/rbin_reg[4]/C     u_sync_r2w/wq1_rptr_reg[4]/D
+
