@@ -2,7 +2,6 @@
 
 A synthesizable, fully verified dual-clock FIFO designed to demonstrate clock-domain
 crossing (CDC) techniques relevant to high-speed SoC and ASIC design.  
-Built as a resume project targeting a Qualcomm Digital Design / RTL internship.
 
 ---
 
@@ -178,6 +177,25 @@ parses the `RESULT:` line, and prints a final pass/fail summary.
 These are expected for IP-level netlists that are not targeting a specific board.
 No logic errors or timing violations.
 
+Synthesis & Implementation Results
+
+### CDC Analysis
+
+Checked with Vivado `report_cdc` (synthesized design). Report: `synth/async_fifo_cdc.rpt`.
+
+| Rule  | Severity | Count | Meaning |
+|-------|----------|-------|---------|
+| CDC-3 | Info     | 2     | Pointer MSB: 1-bit crossing through 2-flop ASYNC_REG synchronizer |
+| CDC-6 | Warning  | 2     | Pointer bits [3:0]: multi-bit crossing through ASYNC_REG synchronizer |
+| CDC-9 | Info     | 2     | Reset synchronizers recognized (async assert, sync deassert) |
+
+- **0 critical issues** and no unsynchronized crossings.
+- The CDC-6 warnings are expected: the buses are Gray-coded (one bit changes per
+  increment) and constrained with `set_max_delay -datapath_only`, which Vivado
+  confirms in the Exception column.
+- Data crosses through `fifo_mem` and is protected by the pointer protocol, not
+  by a synchronizer.
+  
 ---
 
 ## Known Limitations
